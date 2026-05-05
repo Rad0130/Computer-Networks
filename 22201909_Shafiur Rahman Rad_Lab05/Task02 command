@@ -1,0 +1,23 @@
+#######Edge-Router##########
+Edge_Router(config)# ip route 0.0.0.0 0.0.0.0 10.10.10.1
+Edge_Router(config)#exit
+Edge_Router# show ip route
+Edge_Router#conf t
+Edge_Router(config)# ip route 0.0.0.0 0.0.0.0 20.20.20.1 5
+Edge_Router(config)# interface Serial0/0/0
+Edge_Router(config-if)# shutdown
+Edge_Router# show ip route
+Edge_Router(config)# interface Serial0/0/0
+Edge_Router(config-if)# no shutdown
+Edge_Router(config-if)#exit
+Edge_Router# show ip route
+Edge_Router# conf t
+Edge_Router(config)# ipv6 route ::/0 2001:DB8:A:2::1 5
+Edge_Router(config)# interface Serial0/0/1
+Edge_Router(config-if)# shutdown
+Edge_Router(config-if)# exit
+Edge_Router# show ipv6 route
+S* ::/0 [5/0] via 2001:DB8:A:2::1
+Edge_Router(config)# interface Serial0/0/1
+Edge_Router(config-if)# no shutdown
+
